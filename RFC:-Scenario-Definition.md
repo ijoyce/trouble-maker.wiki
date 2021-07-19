@@ -5,5 +5,9 @@ This is an RFC to define the configuration format for scenarios.
 Allow for a configuration format that allows for simple and complex scenarios based on HTTP request path, query string and headers.
 
 # Detailed Design #
+**Examples**
+* Inject failure 50% of the time for all requests to _/products/123_.
+* Inject failure 100% of the time for all requests containing a cookie named _X-Failure_ with a value of _true_.
+* Inject failure 10% of the time for all requests containing a query string variable named _redirect_ with any value.
 
 # Open Questions #
