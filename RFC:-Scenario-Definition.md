@@ -12,3 +12,4 @@ Allow for a configuration format that allows for simple and complex scenarios ba
 * Inject failure 100% of time for all requests to _/_ and containing a cookie with the key of _UserId_ and a value of _user1234567789_.
 
 # Open Questions #
+None at this time.
