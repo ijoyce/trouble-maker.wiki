@@ -77,5 +77,30 @@ scenarios:
     value: user123456789
 ```
 
+* A more complex configuration with multiple scenarios and matches.
+
+```yaml
+scenarios:
+- name: Trigger Error for X-Failure cookie.
+  failureType: Error
+  frequency: 1.0
+  delay: 300
+  matches:
+  - type: Cookie
+    key: X-Failure
+    value: 1
+- name: Cause issues for user 123456789 at /products/123
+  failureType: Timeout
+  frequency: 1.0
+  delay: 1000
+  matches:
+  - type: Cookie
+    key: UserId
+    value: user123456789
+  - type: Path
+    value: /products/123
+```
+
+
 # Open Questions #
 None at this time.
