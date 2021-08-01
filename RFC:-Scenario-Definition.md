@@ -35,9 +35,47 @@ scenarios:
     value: /products/123
 ```
 
-* Inject failure 100% of the time for all requests containing a cookie with the key of _X-Failure_ and a value of _true_.
+* Inject failure 100% of the time for all requests containing a cookie with the key of _X-Failure_ and a value of _1_.
+
+```yaml
+scenarios:
+- name: Trigger Error for X-Failure cookie.
+  failureType: Error
+  frequency: 1.0
+  delay: 300
+  matches:
+  - type: Cookie
+    key: X-Failure
+    value: 1
+```
+
 * Inject failure 10% of the time for all requests containing a query string variable named _redirect_ with any value.
+
+```yaml
+scenarios:
+- name: Redirect delay
+  failureType: Delay
+  frequency: 0.1
+  delay: 3000
+  matches:
+  - type: QueryString
+    key: redirect
+    value: *
+```
+
 * Inject failure 100% of time for all requests to _/_ and containing a cookie with the key of _UserId_ and a value of _user1234567789_.
+
+```yaml
+scenarios:
+- name: Cause issues for user 123456789
+  failureType: Timeout
+  frequency: 1.0
+  delay: 1000
+  matches:
+  - type: Cookie
+    key: UserId
+    value: user123456789
+```
 
 # Open Questions #
 None at this time.
