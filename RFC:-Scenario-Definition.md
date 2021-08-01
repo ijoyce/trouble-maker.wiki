@@ -103,4 +103,5 @@ scenarios:
 
 
 # Open Questions #
-None at this time.
+* Should HTTP method be a matcher?
+* Should HTTP version be a matcher?
