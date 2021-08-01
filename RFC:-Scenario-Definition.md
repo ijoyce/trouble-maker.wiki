@@ -5,14 +5,26 @@ This is an RFC to define the configuration format for scenarios.
 Allow for a configuration format that allows for simple and complex scenarios based on HTTP request path, query string and headers.
 
 # Detailed Design #
+## Scenario Definition ##
+Name | Description
+-----|------------
+name | Human readable name.
+failureType | The type of failure to inject. Valid values are: Error, Delay or Timeout.
+frequency | How frequent to inject a failure. Valid values are between 0 and 1.
+delay | Optionally add a delay before the failure. Valid values are > 0.
+matches | The criteria that must be met in order for a failure to be injected.
+
+## Match Definition ##
+Name | Description
+-----|------------
+type | The type of match. Valid values are Path, QueryString, Header and Cookie.
+key | The key to either the QueryString, Header or Cookie to look for a match.
+value | The value of the Path, QueryString, Header or Cookie to use for a match.
+
 **Examples**
 * Inject failure 50% of the time for all requests to _/products/123_.
 
 ```yaml
-listenerAddress: 127.0.0.1:3001
-proxyAddress: 127.0.0.1:80
-metricsPath: /metrics
-maxConcurrentRequests: 5000
 scenarios:
 - name: Product error
   failureType: Error
