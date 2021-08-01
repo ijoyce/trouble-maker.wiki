@@ -14,10 +14,13 @@ proxyAddress: 127.0.0.1:80
 metricsPath: /metrics
 maxConcurrentRequests: 5000
 scenarios:
-- path: /products/123
+- name: Product error
   failureType: Error
   frequency: 0.5
-  delay: 0
+  delay: 300
+  matches:
+  - type: Path
+    value: /products/123
 ```
 
 * Inject failure 100% of the time for all requests containing a cookie with the key of _X-Failure_ and a value of _true_.
