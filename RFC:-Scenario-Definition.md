@@ -17,7 +17,7 @@ matches | The criteria that must be met in order for a failure to be injected.
 ## Match Definition ##
 Name | Description
 -----|------------
-type | The type of match. Valid values are Path, QueryString, Header and Cookie.
+match_type | The type of match. Valid values are Path, QueryString, Header and Cookie.
 key | The key to either the QueryString, Header or Cookie to look for a match.
 value | The value of the Path, QueryString, Header or Cookie to use for a match.
 
