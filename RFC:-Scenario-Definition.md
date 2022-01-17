@@ -9,7 +9,7 @@ Allow for a configuration format that allows for simple and complex scenarios ba
 Name | Description
 -----|------------
 name | Human readable name.
-failureType | The type of failure to inject. Valid values are: Error, Delay or Timeout.
+failure_type | The type of failure to inject. Valid values are: Error, Delay or Timeout.
 frequency | How frequent to inject a failure. Valid values are between 0 and 1.
 delay | Optionally add a delay in ms before the failure. Valid values are > 0.
 matches | The criteria that must be met in order for a failure to be injected.
