@@ -27,11 +27,11 @@ Inject failure 50% of the time for all requests to _/products/123_.
 ```yaml
 scenarios:
 - name: Product error
-  failureType: Error
+  failure_type: Error
   frequency: 0.5
   delay: 300
   matches:
-  - type: Path
+  - match_type: Path
     value: /products/123
 ```
 
@@ -40,11 +40,11 @@ Inject failure 100% of the time for all requests containing a cookie with the ke
 ```yaml
 scenarios:
 - name: Trigger Error for X-Failure cookie.
-  failureType: Error
+  failure_type: Error
   frequency: 1.0
   delay: 300
   matches:
-  - type: Cookie
+  - match_type: Cookie
     key: X-Failure
     value: 1
 ```
@@ -54,11 +54,11 @@ Inject failure 10% of the time for all requests containing a query string variab
 ```yaml
 scenarios:
 - name: Redirect delay
-  failureType: Delay
+  failure_type: Delay
   frequency: 0.1
   delay: 3000
   matches:
-  - type: QueryString
+  - match_type: QueryString
     key: redirect
     value: *
 ```
@@ -68,11 +68,11 @@ Inject failure 100% of time for all requests to _/_ and containing a cookie with
 ```yaml
 scenarios:
 - name: Cause issues for user 123456789
-  failureType: Timeout
+  failure_type: Timeout
   frequency: 1.0
   delay: 1000
   matches:
-  - type: Cookie
+  - match_type: Cookie
     key: UserId
     value: user123456789
 ```
@@ -82,19 +82,19 @@ scenarios:
 ```yaml
 scenarios:
 - name: Trigger Error for X-Failure cookie.
-  failureType: Error
+  failure_type: Error
   frequency: 1.0
   delay: 300
   matches:
-  - type: Cookie
+  - match_type: Cookie
     key: X-Failure
     value: 1
 - name: Cause issues for user 123456789 at /products/123
-  failureType: Timeout
+  failure_type: Timeout
   frequency: 1.0
   delay: 1000
   matches:
-  - type: Cookie
+  - match_type: Cookie
     key: UserId
     value: user123456789
   - type: Path
