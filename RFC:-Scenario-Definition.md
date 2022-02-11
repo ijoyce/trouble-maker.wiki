@@ -2,7 +2,7 @@
 This is an RFC to define the configuration format for scenarios.
 
 # Motivation #
-Allow for a configuration format that allows for simple and complex scenarios based on HTTP request path, query string and headers.
+Allow for a configuration format that allows for simple and complex scenarios based on HTTP request path, query and headers.
 
 # Detailed Design #
 ## Scenario Definition ##
@@ -17,9 +17,9 @@ matches | The criteria that must be met in order for a failure to be injected.
 ## Match Definition ##
 Name | Description
 -----|------------
-match_type | The type of match. Valid values are Path, QueryString, Header and Cookie.
-key | The key to either the QueryString, Header or Cookie to look for a match.
-value | The value of the Path, QueryString, Header or Cookie to use for a match.
+match_type | The type of match. Valid values are Path, Query, Header and Cookie.
+key | The key to either the Header or Cookie to look for a match.
+value | The value of the Path, Query, Header or Cookie to use for a match.
 
 ## Examples ##
 Inject failure 50% of the time for all requests to _/products/123_.
@@ -49,7 +49,7 @@ scenarios:
     value: 1
 ```
 
-Inject failure 10% of the time for all requests containing a query string variable named _redirect_ with any value.
+Inject failure 10% of the time for all requests containing a query named _redirect=true_.
 
 ```yaml
 scenarios:
@@ -58,9 +58,8 @@ scenarios:
   frequency: 0.1
   delay: 3000
   matches:
-  - match_type: QueryString
-    key: redirect
-    value: *
+  - match_type: Query
+    value: redirect=true
 ```
 
 Inject failure 100% of time for all requests to _/_ and containing a cookie with the key of _UserId_ and a value of _user1234567789_.
